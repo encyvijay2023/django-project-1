@@ -1,0 +1,28 @@
+<h1>Products</h1>
+
+<a href="/add/">Add Product</a>
+
+<h2>Categories</h2>
+{% for c in category %}
+    <a href="/category/{{c.id}}/">{{c.name}}</a>
+{% endfor %}
+
+<hr>
+
+{% for i in products %}
+<div>
+    <img src="{{i.image.url}}" width="200">
+    <h3>{{i.name}}</h3>
+    <p>Price: {{i.price}}</p>
+
+    <a href="/purchase/">Buy</a>
+
+    <form action="/delete/{{i.id}}/" method="POST">
+        {% csrf_token %}
+        <button type="submit">Delete</button>
+    </form>
+
+    <a href="/update/{{i.id}}/">Update</a>
+</div>
+<hr>
+{% endfor %}

@@ -1,0 +1,10 @@
+<h1>Category Products</h1>
+
+{% for i in products %}
+<div>
+    <img src="{{i.image.url}}" width="200">
+    <h3>{{i.name}}</h3>
+    <p>{{i.price}}</p>
+    <a href="/purchase/">Buy</a>
+</div>
+{% endfor %}
